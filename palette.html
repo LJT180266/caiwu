@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><title>彩晤 色板与组件</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:980px;background:#F4F1EA;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#15171B;padding:44px 48px;overflow:hidden}
+h1{font-size:30px;font-weight:750;letter-spacing:.02em}
+.sub{margin-top:8px;font-size:13px;color:#7C766A}
+h2{margin-top:34px;font-size:12px;letter-spacing:.22em;color:#8A8478}
+.row{display:flex;gap:18px;margin-top:14px}
+.sw{width:120px}
+.sw i{display:block;height:92px;border-radius:14px}
+.sw b{display:block;margin-top:8px;font-size:11px;color:#7C766A;font-weight:400}
+.types{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.t1{font-size:34px;font-weight:750}
+.t2{font-size:19px;font-weight:700}
+.t3{font-size:13.5px;line-height:1.7;color:#4A463D}
+.t4{font-size:11.5px;color:#7C766A}
+.cols{display:flex;gap:56px;align-items:flex-start}
+.comps{display:flex;gap:14px;align-items:center;margin-top:14px}
+.btn{height:54px;padding:0 28px;border-radius:16px;display:grid;place-items:center;font-size:15.5px;font-weight:650;
+  background:#15171B;color:#FFFDF8;box-shadow:0 8px 20px rgba(20,22,26,.22)}
+.btn.ghost{background:transparent;color:#15171B;border:1px solid #E3DDD0;box-shadow:none}
+.pill{height:32px;padding:0 14px;border-radius:999px;display:grid;place-items:center;font-size:12px;color:#4A463D;
+  background:#FFFDF8;border:1px solid #E3DDD0}
+.card{width:300px;border-radius:22px;background:#FFFDF8;border:1px solid #E3DDD0;padding:16px;
+  box-shadow:0 8px 22px rgba(90,74,45,.07)}
+.card h3{font-size:17px}
+.card p{margin-top:6px;font-size:12px;color:#7C766A;line-height:1.6}
+.ic{width:40px;height:40px;border-radius:13px;background:#F6EDDD;margin-top:12px}
+.sw2{display:flex;align-items:center;gap:14px;margin-top:14px}
+.tg{width:46px;height:27px;border-radius:999px;position:relative;background:#E3DDD0}
+.tg i{position:absolute;top:3.5px;left:3.5px;width:20px;height:20px;border-radius:50%;background:#FFFDF8;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg.on{background:#15171B}.tg.on i{left:22.5px}
+.small{font-size:12px;color:#4A463D}
+.tex{width:130px;height:110px;border-radius:16px;position:relative;overflow:hidden}
+.tex span{position:absolute;left:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.9)}
+.stripe{background:repeating-linear-gradient(58deg,rgba(255,255,255,.34) 0 5px,rgba(255,255,255,0) 5px 13px)}
+.dots{background-image:radial-gradient(rgba(255,255,255,.5) 1.4px,transparent 1.5px);background-size:9px 9px}
+.grid{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.3) 0 4px,transparent 4px 12px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 4px,transparent 4px 12px)}
+.mode{margin-top:14px;font-size:12.5px;line-height:2;color:#4A463D}
+.mode b{color:#15171B}
+</style></head>
+<body>
+<h1>彩晤 · 色板与组件</h1>
+<div class="sub">Okabe-Ito 色盲安全色板（红绿色弱下仍可区分）＋ 组件与字阶 ＋ 390×844 竖屏规范</div>
+
+<h2>01 色彩</h2>
+<div class="row">
+  <div class="sw"><i style="background:#E69F00"></i><b>E69F00 · 橙</b></div>
+  <div class="sw"><i style="background:#56B4E9"></i><b>56B4E9 · 天蓝</b></div>
+  <div class="sw"><i style="background:#009E73"></i><b>009E73 · 绿</b></div>
+  <div class="sw"><i style="background:#F0E442"></i><b>F0E442 · 黄</b></div>
+  <div class="sw"><i style="background:#0072B2"></i><b>0072B2 · 蓝</b></div>
+  <div class="sw"><i style="background:#D55E00"></i><b>D55E00 · 朱</b></div>
+  <div class="sw"><i style="background:#CC79A7"></i><b>CC79A7 · 品红</b></div>
+  <div class="sw"><i style="background:#000000"></i><b>000000 · 黑</b></div>
+</div>
+
+<div class="cols">
+  <div>
+    <h2>02 字阶</h2>
+    <div class="types">
+      <div class="t1">今天想看清什么？</div>
+      <div class="t2">镜头识色 · 日常模式</div>
+      <div class="t3">扫一扫、贴一贴，把「说不清的颜色」变成说得清的话。正文 13.5 / 行高 1.72，正文色 #4A463D。</div>
+      <div class="t4">辅助说明 11.5 / #7C766A · 正文对比度需 ≥ 4.5:1</div>
+    </div>
+    <h2>03 组件</h2>
+    <div class="comps">
+      <div class="btn">进入彩晤</div>
+      <div class="btn ghost">稍后再说</div>
+      <div class="pill">语音播报</div>
+    </div>
+    <div class="comps">
+      <div class="card"><h3>镜头识色</h3><p>对准实物，实时转译成生活化色名</p><div class="ic"></div></div>
+      <div>
+        <div class="sw2"><div class="tg on"><i></i></div><div class="small">双重编码（开）</div></div>
+        <div class="sw2"><div class="tg"><i></i></div><div class="small">触觉反馈（关）</div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2>04 第二通道：纹理</h2>
+    <div class="row" style="gap:14px">
+      <div class="tex stripe" style="background-color:#C4553A"><span>斜纹 · 系列 A</span></div>
+      <div class="tex dots" style="background-color:#2F5D4E"><span>圆点 · 系列 B</span></div>
+      <div class="tex grid" style="background-color:#2B5C82"><span>网格 · 系列 C</span></div>
+    </div>
+    <h2>05 两套模式的分工</h2>
+    <div class="mode">
+      <div><b>共感视角</b>：整屏按色觉模型重算颜色，给正常人「看懂」用。</div>
+      <div><b>辅助视角</b>：不改颜色，改信息通道——纹理、文字标签、高对比。</div>
+      <div>两者共用同一份内容与同一套布局，切换不丢上下文。</div>
+    </div>
+    <h2>06 无障碍硬指标</h2>
+    <div class="mode">
+      <div>正文对比度 ≥ 4.5:1，大字 ≥ 3:1（WCAG AA）</div>
+      <div>任何用颜色承载的信息，必须另有纹理 / 文字 / 形状通道</div>
+      <div>关键结果支持语音播报；色觉类型可换（红绿 / 红弱 / 蓝黄 / 全色盲）</div>
+    </div>
+  </div>
+</div>
+</body></html>

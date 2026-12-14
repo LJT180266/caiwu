@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彩晤 CAI WU · 作业说明与设计要义</title>
+<style>
+:root{
+  --paper:#EFECE4; --card:#FFFEFB; --ink:#15171B; --ink2:#4A463D; --ink3:#7C7870;
+  --line:#DDD6C6; --ochre:#B8862F; --teal:#4E7C6F; --lilac:#8E7FA8; --brick:#B4432B;
+  --green:#3E6B52; --blue:#2E5F86; --yellow:#D8B13A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.78 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 40px 96px}
+h1{font:600 40px/1.25 "Noto Serif SC","Songti SC",serif;letter-spacing:.02em;margin:0 0 10px}
+h2{font:600 24px/1.4 "Noto Serif SC","Songti SC",serif;margin:64px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font:600 17px/1.5 "PingFang SC",sans-serif;margin:30px 0 8px}
+h4{font:600 14px/1.5 "PingFang SC",sans-serif;margin:20px 0 4px;color:var(--ink2)}
+p{margin:8px 0;color:var(--ink2)}
+.lead{font-size:16.5px;color:var(--ink2);max-width:790px}
+.kicker{font:500 11.5px/1 ui-monospace,monospace;letter-spacing:.22em;color:var(--ink3);
+  text-transform:uppercase;margin-bottom:18px}
+.grid{display:grid;gap:16px;margin:20px 0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid #E7E0D0;border-radius:16px;padding:18px 20px}
+.card h4{margin-top:0}
+.card p{margin:4px 0;font-size:13.5px}
+.tag{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:99px;
+  border:1px solid var(--line);background:#F3EEE2;color:var(--ink2);margin:0 6px 6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E7E0D0;vertical-align:top}
+th{background:#F3EEE2;font-weight:600;color:var(--ink)}
+td:first-child{white-space:nowrap;color:var(--ink2)}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sw div{width:86px;text-align:center;font-size:10.5px;color:var(--ink3)}
+.sw i{display:block;height:64px;border-radius:12px;margin-bottom:6px}
+.pat{display:inline-block;width:86px;height:86px;border-radius:12px;margin:0 10px 10px 0;
+  position:relative;overflow:hidden;font-size:0}
+.pat::after{content:"";position:absolute;inset:0;opacity:.5}
+.p-diag{background:var(--brick)} .p-diag::after{background:repeating-linear-gradient(-45deg,#fff 0 3px,transparent 3px 12px)}
+.p-dot{background:var(--green)} .p-dot::after{background-image:radial-gradient(#fff 1.6px,transparent 1.7px);background-size:14px 14px}
+.p-grid{background:var(--blue)} .p-grid::after{background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:14px 14px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;font-size:13px}
+.flow b{background:var(--card);border:1px solid #E7E0D0;border-radius:10px;padding:7px 12px;font-weight:600}
+.flow span{color:var(--ink3)}
+.ia{font:13px/2 ui-monospace,"Cascadia Mono",monospace;background:#F7F4EC;border:1px solid #E7E0D0;
+  border-radius:14px;padding:18px 20px;white-space:pre;overflow-x:auto;color:var(--ink2)}
+blockquote{margin:14px 0;padding:14px 18px;border-left:3px solid var(--ochre);
+  background:#F7F4EC;border-radius:0 12px 12px 0;color:var(--ink2);font-size:14px}
+.foot{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+@media print{
+  body{background:#fff}
+  h2{page-break-after:avoid}
+  .card,table,.ia{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">APP 界面交互设计 · 设计与说明</div>
+<h1>彩晤 CAI WU</h1>
+<p class="lead">
+同一个颜色，两种人看到两件事。<br>
+「彩晤」要解决的不是"色盲能不能用"，而是两件事：<b>让色觉障碍者把信息拿全</b>，
+<b>让色觉正常的人真正看懂对方缺了什么</b>。所以它有两套可以随时切换的视角，共用同一份内容与同一套布局。
+</p>
+
+<div class="grid g3" style="margin-top:26px">
+  <div class="card"><h4>共感视角</h4><p>整屏按红绿色弱模型重算颜色。正常人戴上"别人的眼睛"看一遍，才知道哪块很难分。</p></div>
+  <div class="card"><h4>辅助视角</h4><p>不改颜色，改信息通道：纹理、文字标签、高对比、语音。给色觉障碍者真正用得下去的部分。</p></div>
+  <div class="card"><h4>一键切换</h4><p>两套共用同一份内容，切换不丢上下文；设置里还能细分红绿 / 蓝黄 / 全色盲。</p></div>
+</div>
+
+<h2>一 · 问题从哪里来</h2>
+<p>全球约每 12 个男性、每 200 个女性中有 1 位红绿色弱或色盲，中国的红绿色盲人群规模在千万量级。
+他们遇到的具体麻烦不是"看不见颜色"这么抽象，而是：</p>
+<div class="grid g3">
+  <div class="card"><h4>说颜色说不清</h4><p>"这个红一点"对别人没意义。日常里最常听到的一句是"你这不是红，是绿的"。</p></div>
+  <div class="card"><h4>图表被颜色绑架</h4><p>四条线的折线图，红绿两条几乎完全重合；图例本身就是色块。</p></div>
+  <div class="card"><h4>被当成不用心</h4><p>挑衣服、看脸色、认指示灯、分不清成熟的果子——常被误判成"不认真"。</p></div>
+</div>
+<blockquote>
+本作业的核心判断：<b>颜色只是信息的一条通道，不是信息本身</b>。
+设计上的解法不是"让他们记住颜色"，而是给每一处用颜色承载的信息，补上第二条通道。
+</blockquote>
+
+<h2>二 · 用户画像</h2>
+<div class="grid g2">
+  <div class="card">
+    <h4>画像 A · 被服务的人</h4>
+    <p><b>张子坤，26 岁，产品运营，红绿色弱。</b></p>
+    <p>大学体检查出来，工作是做报表和复盘。最痛的两件事：看别人的数据图要问同事"这两条线哪条是转化"；
+    给女朋友挑礼物时不敢自己判断色号。</p>
+    <p>他要的不是色盲科普，是<b>在真实场景里少问一句</b>。所以产品必须有"随手一拍就知道这是什么颜色"的入口，且解释要是人话。</p>
+  </div>
+  <div class="card">
+    <h4>画像 B · 被教育的人</h4>
+    <p><b>林一，24 岁，设计师，色觉正常。</b></p>
+    <p>做 UI 时习惯用颜色区分状态，被同事提醒过"你的红色警告我几乎看不见"，但一直没有真实的体感。</p>
+    <p>他是"共感视角"的目标用户：让他亲手把界面切到红绿色弱，看到自己的设计塌成一片，
+    <b>比讲十遍无障碍规范管用</b>。</p>
+  </div>
+</div>
+
+<h2>三 · 竞品与差异</h2>
+<table>
+  <tr><th>类型</th><th>代表</th><th>做了什么</th><th>没做什么</th></tr>
+  <tr><td>取色类</td><td>Color Name / 色卡 App</td><td>给出一个色名或十六进制</td><td>不理解场景，只说"这是什么色"，不说"这能不能穿"</td></tr>
+  <tr><td>滤镜类</td><td>系统级色弱滤镜、Color Blind Pal</td><td>整屏加一层校正滤镜</td><td>只对使用者自己生效；正常人没有体感，沟通成本没降</td></tr>
+  <tr><td>检查类</td><td>石原氏色盲图 App</td><td>测出你是哪一型</td><td>测完就结束，不解决日常</td></tr>
+  <tr><td>无障碍规范</td><td>WCAG / Material 无障碍指南</td><td>给出对比度与"不要只靠颜色"的原则</td><td>是文档，不给设计师可执行的即时反馈</td></tr>
+</table>
+<h3>彩晤的位置</h3>
+<p>把三段断掉的路接起来：<b>测（我是什么型）→ 用（日常怎么看清）→ 传（怎么让别人理解我）</b>。
+最后一段是差异点：市面上的产品全部只服务"色觉障碍者自己"，没有人服务"他和身边人之间的沟通"。
+「求证卡」就是为这一格做的——把一块说不清的颜色做成卡片，标上编号与描述，发给朋友请他确认。</p>
+
+<h3>SWOT</h3>
+<div class="grid g2">
+  <div class="card"><h4>S 优势</h4><p>双视角共用一套内容，切换成本几乎为零；功能直接对着真实痛点（说颜色 / 读图表 / 求证）；不依赖硬件。</p></div>
+  <div class="card"><h4>W 劣势</h4><p>取色精度受光照影响，需要引导用户在白光下取；语音播报在公共场合不适合；重度用户仍需系统级滤镜兜底。</p></div>
+  <div class="card"><h4>O 机会</h4><p>无障碍立法与"信息无障碍"在国内升温；设计团队需要可演示的共感工具；教育、医疗、交通标识行业都有需求。</p></div>
+  <div class="card"><h4>T 威胁</h4><p>系统级滤镜（iOS/Android 自带）免费且全局；大厂把"色弱模式"做进系统设置后，独立 App 的入口会被吃掉。</p></div>
+</div>
+
+<h2>四 · 视觉与色彩</h2>
+<p>主色板用 <b>Okabe-Ito</b>——这套 8 色是色觉研究领域公认的安全色板，红绿色弱下仍能互相区分。
+本项目的所有数据可视化、状态标识都只从这里取色，不自行发明颜色。</p>
+<div class="sw">
+  <div><i style="background:#E69F00"></i>#E69F00 橙</div>
+  <div><i style="background:#56B4E9"></i>#56B4E9 天蓝</div>
+  <div><i style="background:#009E73"></i>#009E73 绿</div>
+  <div><i style="background:#F0E442"></i>#F0E442 黄</div>
+  <div><i style="background:#0072B2"></i>#0072B2 蓝</div>
+  <div><i style="background:#D55E00"></i>#D55E00 朱</div>
+  <div><i style="background:#CC79A7"></i>#CC79A7 品红</div>
+  <div><i style="background:#1A1A1A"></i>#1A1A1A 墨</div>
+</div>
+<p>底色是纸感的暖白（#EFECE4），文字墨黑，只有"动作"用纯黑按钮压住画面——
+这套克制的用色是为了让<b>颜色本身就是内容</b>：界面自己不能花，否则取到的颜色就不准了。</p>
+
+<h3>第二条通道：纹理</h3>
+<p>凡是靠颜色区分的地方，都强制配一种纹理。这样即使颜色通道整条断掉，信息还在。</p>
+<div>
+  <span class="pat p-diag"></span><span class="pat p-dot"></span><span class="pat p-grid"></span>
+</div>
+<p style="font-size:13px">斜纹 · 系列 A ｜ 圆点 · 系列 B ｜ 网格 · 系列 C —— 三套纹理互相不相似，缩小到 24px 仍可分辨。</p>
+
+<h3>字阶与对比度</h3>
+<table>
+  <tr><th>用途</th><th>字号 / 行高</th><th>对比度</th></tr>
+  <tr><td>页面标题</td><td>28 / 1.25，衬线</td><td>≥ 7:1</td></tr>
+  <tr><td>区块标题</td><td>18 / 1.4</td><td>≥ 4.5:1</td></tr>
+  <tr><td>正文</td><td>13.5 / 1.72</td><td>≥ 4.5:1（WCAG AA）</td></tr>
+  <tr><td>辅助文字</td><td>11.5 / 1.6</td><td>≥ 4.5:1，仅用于非关键信息</td></tr>
+</table>
+
+<h2>五 · 信息架构</h2>
+<div class="ia">彩晤
+├─ 闪屏 ─ 引导（3 步：颜色是语言 / 双重编码 / 与身边人）─ 色觉快测 ─ 登录注册
+├─ 首页
+│   ├─ 镜头识色（拍摄 / 取色 → 生活化色名 · 深浅 · 搭配 · 语音）
+│   ├─ 屏幕助手（截图/投屏 → 图表双重编码转译 · 高对比 · 局部放大）
+│   ├─ 色彩手账（我的色卡 · 收藏 · 对比）
+│   └─ 勋章墙（辨色练习 · 坚持记录）
+├─ 每日签到（连续天数 → 点亮纹理徽章）
+├─ 求证卡（生成卡片 → 标编号与描述 → 复制/发送给朋友确认）
+├─ 消息（朋友回复 · 系统 · 活动）
+└─ 我的（视觉档案 · 两套模式切换 · 双重编码 / 语音 / 触觉 · 勋章 · 隐私）</div>
+
+<h2>六 · 主链路</h2>
+<div class="flow">
+  <b>闪屏</b><span>→</span><b>引导 ×3</b><span>→</span><b>色觉快测</b><span>→</span><b>登录</b><span>→</span><b>首页</b>
+</div>
+<div class="flow">
+  <b>首页 · 镜头识色</b><span>→</span><b>取色</b><span>→</span><b>色名 + 深浅 + 搭配</b><span>→</span><b>存进手账 / 生成求证卡</b>
+</div>
+<div class="flow">
+  <b>首页 · 屏幕助手</b><span>→</span><b>识别图表</b><span>→</span><b>加纹理与标签</b><span>→</span><b>切换到共感视角自查</b>
+</div>
+
+<h2>七 · 两套模式的实现逻辑</h2>
+<h3>共感视角（给正常人看）</h3>
+<p>把整屏每个颜色按红绿色弱（绿色弱，deuteranopia 近似矩阵）重算一次，不是叠一层半透明滤镜。
+重算意味着<b>颜色之间的关系被真实地压缩了</b>——原本靠明度能分的两块，转换后可能真的糊在一起，这才是真实的体感。</p>
+<div class="ia">R' = 0.367R + 0.861G − 0.228B
+G' = 0.280R + 0.673G + 0.047B
+B' = −0.012R + 0.043G + 0.969B
+（作用于 sRGB，结果钳在 0–255）</div>
+
+<h3>辅助视角（给色觉障碍者用）</h3>
+<div class="grid g2">
+  <div class="card"><h4>双重编码</h4><p>每一处颜色都同时给出纹理 + 文字标签。开关打开后，截图、复制给别人时纹理也一起被带走。</p></div>
+  <div class="card"><h4>高对比重映射</h4><p>把容易混的色对替换成明度差更大的组合，专治"红绿都变灰"的图表。</p></div>
+  <div class="card"><h4>语音播报</h4><p>识别完成时朗读色名与建议，适合不方便看屏的场景（做饭、走路）。</p></div>
+  <div class="card"><h4>局部放大镜</h4><p>长按图表放大读取细图例，解决小字号图例看不清的问题。</p></div>
+</div>
+
+<h3>求证卡 · 把"说不清"变成可确认</h3>
+<p>它解决的是沟通环节：把一块颜色做成卡片，标上 ①②③ 三个候选说法与自己的判断，
+发给朋友后对方只需要选一个。这比"这个是什么颜色"更省对方的口舌，也避免自己反复被否定。</p>
+
+<h2>八 · 无障碍硬指标（自检清单）</h2>
+<table>
+  <tr><th>项</th><th>标准</th><th>本项目的做法</th></tr>
+  <tr><td>对比度</td><td>正文 ≥ 4.5:1，大字 ≥ 3:1</td><td>全站文字对比度 ≥ 4.5:1，行动按钮 21:1</td></tr>
+  <tr><td>颜色不是唯一通道</td><td>任何状态/数据必须有第二标识</td><td>纹理 + 文字标签 + 形状，缺一不可</td></tr>
+  <tr><td>可调色觉类型</td><td>支持多型</td><td>红绿 / 蓝黄 / 全色盲三档 + 自定义强度</td></tr>
+  <tr><td>可朗读</td><td>关键结果可听</td><td>识别结果支持语音播报</td></tr>
+  <tr><td>不刺眼</td><td>避免高饱和大面积</td><td>底色纸感暖白，纯色只出现在色卡与数据里</td></tr>
+</table>
+
+<h2>九 · 交付清单</h2>
+<table>
+  <tr><th>交付物</th><th>位置</th><th>说明</th></tr>
+  <tr><td>Figma 设计稿</td><td>Figma「无标题」文件 · Page 1</td><td>27 块画板：13 屏正常视角 + 13 屏共感视角 + 1 块色板与组件；矢量图层，可改</td></tr>
+  <tr><td>可交互原型</td><td>caiwu/app.html</td><td>单文件 HTML，13 屏可点，两套视角实时切换</td></tr>
+  <tr><td>色板与组件板</td><td>Figma · 00 · 色板与组件</td><td>Okabe-Ito 8 色、字阶、按钮/开关/卡片、三套纹理</td></tr>
+  <tr><td>本说明</td><td>caiwu/交付/彩晤-作业说明.html</td><td>背调、竞品、SWOT、画像、信息架构、机制说明</td></tr>
+</table>
+
+<h3>还可以继续做的</h3>
+<p>① 图标补齐成一套线性图标库（现在是描边矢量，但没成套）；② IP 形象（猫头鹰）做成三个表情与动作；
+③ 动态包装：闪屏进入、取色成功的反馈动效；④ 问卷报告目前是设计假设，需真实回收 30 份以上再回填数据。</p>
+
+<div class="foot">
+彩晤 CAI WU · 色觉障碍群体色彩辅助 APP · 设计说明 · 2026-12<br>
+所有界面截图与画板均来自 Figma 源文件导出，非拼贴。
+</div>
+
+</div>
+</body>
+</html>
