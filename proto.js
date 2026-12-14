@@ -37,17 +37,39 @@
     return `<nav class="nav">${items.map(([k, label]) => `<a href="#" data-go="${k}" ${k === cur ? 'data-on="1"' : ''}>
       <span class="ni">${icons[k]}</span><span>${label}</span></a>`).join('')}</nav>`;
   };
+  /* ---------- 图标系统 ----------
+     24×24 网格 · 1.6 描边 · 圆头圆角 · 关键角点落在 4/8/12/16/20 上，
+     这样在 22px 与 40px 两档下都不会发虚。新增图标只往 I 里加路径。 */
+  const S_ATTR = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  const I = {
+    home: '<path d="M3.6 10.6 12 3.8l8.4 6.8V20a.8.8 0 0 1-.8.8h-5.1v-6.3H9.5v6.3H4.4a.8.8 0 0 1-.8-.8z"/>',
+    lens: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/>',
+    journal: '<rect x="3.8" y="4.2" width="16.4" height="15.6" rx="3"/><path d="M8 9.2h8M8 13.2h5.2"/>',
+    msg: '<path d="M3.8 6.4a1.6 1.6 0 0 1 1.6-1.6h13.2a1.6 1.6 0 0 1 1.6 1.6v8.4a1.6 1.6 0 0 1-1.6 1.6H9.4L4.9 20z"/>',
+    me: '<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c1.5-4.1 4.1-5.8 7.2-5.8s5.7 1.7 7.2 5.8"/>',
+    chart: '<rect x="3.8" y="4.6" width="16.4" height="4.2" rx="1.9"/><rect x="3.8" y="11" width="10.4" height="4.2" rx="1.9"/><rect x="3.8" y="17.4" width="13.4" height="3.2" rx="1.6"/>',
+    book: '<path d="M4 6.4h16M4 12h16M4 17.6h10"/><path d="M9 3.8v16.4" stroke-opacity=".45"/>',
+    star: '<path d="M12 3.4l2.5 5.3 5.9.8-4.3 4.1 1.1 5.8-5.2-2.9-5.2 2.9 1.1-5.8L3.6 9.5l5.9-.8z"/>',
+    arrow: '<path d="M4.6 12h14.2M13.2 6.4 19 12l-5.8 5.6"/>',
+    chevron: '<path d="M9.6 5.6 16 12l-6.4 6.4"/>',
+    check: '<path d="M4.8 12.6l4.6 4.4L19.2 6.8"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    plus: '<path d="M12 5.2v13.6M5.2 12h13.6"/>',
+    copy: '<rect x="8.4" y="3.8" width="11.8" height="11.8" rx="2.6"/><path d="M15.6 15.6v3.2a1.4 1.4 0 0 1-1.4 1.4H5.2a1.4 1.4 0 0 1-1.4-1.4V9.8a1.4 1.4 0 0 1 1.4-1.4h3"/>',
+    share: '<path d="M12 3.6v10.2"/><path d="M8 7.2 12 3.4l4 3.8"/><path d="M5 12.6v6a1.4 1.4 0 0 0 1.4 1.4h11.2a1.4 1.4 0 0 0 1.4-1.4v-6"/>',
+    voice: '<path d="M4.6 9.4h3.2L13 5v14l-5.2-4.4H4.6z"/><path d="M16.4 9.2a4 4 0 0 1 0 5.6"/>',
+    contrast: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/>',
+    zoom: '<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4M8.4 11h5.2M11 8.4v5.2"/>',
+    palette: '<path d="M12 3.6a8.4 8.4 0 0 0 0 16.8c1.4 0 2-.9 2-1.8 0-1.1-.8-1.6-.8-2.4 0-.8.6-1.4 1.6-1.4h1.4a3.8 3.8 0 0 0 3.8-3.8c0-3.9-3.6-7.4-8-7.4z"/><circle cx="8.4" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="12.4" cy="7.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.6" cy="13.2" r="1.15" fill="currentColor" stroke="none"/>',
+    eye: '<path d="M2.8 12S6.4 6.2 12 6.2 21.2 12 21.2 12 17.6 17.8 12 17.8 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    mic: '<rect x="9.2" y="3.4" width="5.6" height="10.4" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8V21"/>',
+    lock: '<rect x="4.8" y="10.4" width="14.4" height="9.4" rx="2.6"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/>',
+    spark: '<path d="M12 3.6l1.8 4.6 4.6 1.8-4.6 1.8L12 16.4l-1.8-4.6L5.6 10l4.6-1.8z"/>'
+  };
+  const ico = (k) => `<svg viewBox="0 0 24 24" ${S_ATTR} aria-hidden="true">${I[k] || I.spark}</svg>`;
   const icons = {
-    home: '<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
-    scan: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/></svg>',
-    journal: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>',
-    msg: '<svg viewBox="0 0 24 24"><path d="M4 6h16v11H9l-5 4z"/></svg>',
-    me: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-4 4-5.6 7-5.6s5.6 1.6 7 5.6"/></svg>',
-    lens: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/></svg>',
-    chart: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="4" rx="1.4"/><rect x="4" y="11" width="10" height="4" rx="1.4"/><rect x="4" y="17" width="13" height="3" rx="1.4"/></svg>',
-    book: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v16" stroke-opacity=".35"/></svg>',
-    star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8z"/></svg>',
-    msg2: '<svg viewBox="0 0 24 24"><path d="M4 6h16v11H9l-5 4z"/></svg>'
+    home: ico('home'), scan: ico('lens'), journal: ico('journal'), msg: ico('msg'), me: ico('me'),
+    lens: ico('lens'), chart: ico('chart'), book: ico('book'), star: ico('star'), msg2: ico('msg')
   };
   const top = (title, right) => `<div class="modebar"><div class="tt">${title}</div>${right || ''}</div>`;
   const brandBar = () => `<div class="modebar"><div class="brand"><b>彩晤</b><span>CAI WU</span></div>
@@ -62,7 +84,7 @@
     splash: () => `
       <section class="screen sp" data-go="guide">
         <div class="sp-in">
-          <div class="mascot-lg">${mascot(132, '#1B1E24', '#C08A22')}</div>
+          <div class="mascot-lg">${mascot(132, '#1B1E24', '#C08A22', 'wow')}</div>
           <div class="logo">彩 晤</div>
           <div class="logo-en">CAI WU · COLOR ENCOUNTER</div>
           <div class="slogan">看见颜色，也看见彼此<br>为色觉障碍者而生的色彩辅助同伴</div>
@@ -156,7 +178,7 @@
         <div class="hero">
           <h1>今天想看清什么？</h1>
           <p>扫一扫、贴一贴，把「说不清的颜色」变成说得清的话。</p>
-          <div class="mascot-sm">${mascot(96, '#2A2E36', '#C08A22')}</div>
+          <div class="mascot-sm">${mascot(96, '#2A2E36', '#C08A22', 'focus')}</div>
         </div>
         <div class="grid">
           ${[['scan', '镜头识色', '对准实物，实时转译成生活化色名', icons.lens, '#F6EDDD', '#B9832B'],
@@ -338,13 +360,33 @@
       ${nav('me')}</section>`
   };
 
-  /* ---------- 吉祥物 ---------- */
-  function mascot(size, tone, eye) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
-      <defs><radialGradient id="mg${size}" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#F6E3B8"/><stop offset="1" stop-color="${eye}"/></radialGradient></defs>
+  /* ---------- 吉祥物「晤」----------
+     三种表情：focus 专注 / wow 惊喜 / wink 眨眼。
+     同一个 120 网格、同一套耳朵与轮廓，只有眼睛区不同，所以放大缩小都对得上。 */
+  function mascot(size, tone, eye, expr) {
+    const id = 'mg' + size + (expr || 'focus');
+    const head = `
       <path d="M42 30l-9-13 17 6" fill="${tone}"/><path d="M78 30l9-13-17 6" fill="${tone}"/>
-      <path d="M60 22c20 0 34 15 34 34 0 22-15 34-34 34S26 78 26 56c0-19 14-34 34-34z" fill="${tone}"/>
-      <circle cx="60" cy="58" r="21" fill="url(#mg${size})"/><circle cx="60" cy="58" r="9" fill="#14161A"/>
+      <path d="M60 22c20 0 34 15 34 34 0 22-15 34-34 34S26 78 26 56c0-19 14-34 34-34z" fill="${tone}"/>`;
+    if (expr === 'wink') {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">${head}
+        <path d="M40 56c4-6 12-6 16 0" stroke="#F6E3B8" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <circle cx="64" cy="58" r="21" fill="${eye}"/><circle cx="64" cy="58" r="9" fill="#14161A"/>
+        <circle cx="68.5" cy="53" r="3.2" fill="#FFFDF7" opacity=".92"/>
+        <path d="M52 84c5 4 11 4 16 0" stroke="#F6E3B8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/></svg>`;
+    }
+    if (expr === 'wow') {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><radialGradient id="${id}" cx=".38" cy=".34" r=".82"><stop offset="0" stop-color="#FFEECB"/><stop offset="1" stop-color="${eye}"/></radialGradient></defs>${head}
+        <circle cx="60" cy="57" r="25" fill="url(#${id})"/><circle cx="60" cy="57" r="12.5" fill="#14161A"/>
+        <circle cx="66" cy="50" r="4.2" fill="#FFFDF7" opacity=".95"/><circle cx="54" cy="63" r="2.2" fill="#FFFDF7" opacity=".6"/>
+        <path d="M55 88c3.4 3 6.6 3 10 0" stroke="#14161A" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M22 26l2.6 6.4L31 35l-6.4 2.6L22 44l-2.6-6.4L13 35l6.4-2.6z" fill="#E69F00" opacity=".95"/>
+        <path d="M98 44l1.8 4.4 4.4 1.8-4.4 1.8L98 56.4l-1.8-4.4-4.4-1.8 4.4-1.8z" fill="#E69F00" opacity=".75"/></svg>`;
+    }
+    return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><radialGradient id="${id}" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#F6E3B8"/><stop offset="1" stop-color="${eye}"/></radialGradient></defs>${head}
+      <circle cx="60" cy="58" r="21" fill="url(#${id})"/><circle cx="60" cy="58" r="9" fill="#14161A"/>
       <circle cx="64.5" cy="53" r="3.2" fill="#FFFDF7" opacity=".92"/></svg>`;
   }
 
@@ -382,7 +424,23 @@
         { n: '赭金 · 明亮', c1: '#E69F00', c2: '#F5C64D', c3: '#8A5E12', d: '介于橙与黄之间，饱和度中等，比「正黄」更沉一点。' }
       ];
       S.picked = pool[Math.floor(Math.random() * pool.length)];
-      render(); toast('已取色并命名');
+      render();
+      // 取色成功的三段反馈：闪白 → 相机框脉冲 → 三个色块依次弹一下
+      requestAnimationFrame(() => {
+        const host = document.querySelector('.phone');
+        if (host) {
+          let f = host.querySelector('.flash');
+          if (!f) { f = document.createElement('div'); f.className = 'flash'; host.appendChild(f); }
+          f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+          setTimeout(() => f.classList.remove('on'), 720);
+        }
+        const cam = document.querySelector('.cam');
+        if (cam) { cam.classList.remove('pulse'); void cam.offsetWidth; cam.classList.add('pulse'); setTimeout(() => cam.classList.remove('pulse'), 700); }
+        document.querySelectorAll('.swatches i').forEach((n, i) => {
+          setTimeout(() => { n.classList.add('pop'); setTimeout(() => n.classList.remove('pop'), 560); }, 90 + i * 80);
+        });
+      });
+      toast('已取色 · ' + S.picked.n.replace(' · ', '·'));
     },
     'toast': (el) => toast(el.dataset.toast),
     'sw': (el) => { el.toggleAttribute('data-on'); el.dataset.on = el.hasAttribute('data-on') ? '1' : '0'; },

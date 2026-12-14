@@ -26,6 +26,42 @@ body{margin:0;background:#E6E1D6;font-family:-apple-system,"PingFang SC","Micros
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper);overflow:hidden;
   animation:in .28s cubic-bezier(.22,.8,.28,1) both}
 @keyframes in{from{opacity:0;transform:translateY(6px) scale(.995)}to{opacity:1;transform:none}}
+
+/* ---------- 动效 ① 闪屏进入 ---------- */
+.sp .sp-in > *{opacity:0;animation:spUp .66s cubic-bezier(.18,.72,.2,1) both}
+.sp .sp-in > :nth-child(1){animation-delay:.04s}
+.sp .sp-in > :nth-child(2){animation-delay:.30s}
+.sp .sp-in > :nth-child(3){animation-delay:.40s}
+.sp .sp-in > :nth-child(4){animation-delay:.50s}
+@keyframes spUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sp .mascot-lg{animation:mascotIn .92s .02s cubic-bezier(.16,.84,.24,1) both}
+@keyframes mascotIn{
+  0%{opacity:0;transform:translateY(14px) scale(.82);filter:blur(7px)}
+  58%{opacity:1;transform:translateY(0) scale(1.05);filter:blur(0)}
+  100%{opacity:1;transform:none;filter:none}}
+.sp .logo{animation:logoIn 1.05s .26s cubic-bezier(.2,.7,.2,1) both}
+@keyframes logoIn{
+  0%{opacity:0;letter-spacing:.72em;filter:blur(5px)}
+  100%{opacity:1;letter-spacing:.42em;filter:none}}
+.sp .sp-in::after{content:'';position:absolute;left:50%;top:38%;width:210px;height:210px;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(230,159,0,.22),transparent 66%);
+  opacity:0;animation:halo 2.6s .5s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.9)}50%{opacity:.6;transform:translate(-50%,-50%) scale(1.06)}}
+
+/* ---------- 动效 ② 取色成功反馈 ---------- */
+.flash{position:absolute;inset:0;pointer-events:none;z-index:60;opacity:0;
+  background:radial-gradient(circle at 50% 40%,rgba(255,252,240,.92),rgba(230,159,0,.22) 42%,transparent 68%)}
+.flash.on{animation:flashOut .66s ease-out}
+@keyframes flashOut{0%{opacity:0}10%{opacity:.95}100%{opacity:0}}
+.cam.pulse{animation:camPulse .62s ease-out}
+@keyframes camPulse{0%{box-shadow:0 0 0 0 rgba(230,159,0,.5)}100%{box-shadow:0 0 0 22px rgba(230,159,0,0)}}
+.swatches i{will-change:transform}
+.swatches i.pop{animation:swPop .52s cubic-bezier(.2,.85,.25,1)}
+@keyframes swPop{0%{transform:scale(.88)}52%{transform:scale(1.07)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  .sp .sp-in > *,.sp .mascot-lg,.sp .logo,.sp .sp-in::after{animation:none;opacity:1;filter:none}
+  .flash,.cam.pulse,.swatches i.pop{animation:none}
+}
 .statusbar{height:54px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;
   padding:0 26px 6px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
 .modebar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 20px 12px}
@@ -226,7 +262,7 @@ h1,h2,h3,h4,p{margin:0}
 .segs button[data-on]{background:var(--ink);color:#FFFDF8}
 /* 闪屏 */
 .sp{background:radial-gradient(120% 90% at 50% 12%,#3A2F1C 0,#1B1E24 46%,#111318 100%);color:#FFFDF8}
-.sp-in{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sp-in{position:relative;margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .logo{font-size:40px;font-weight:300;letter-spacing:.42em;text-indent:.42em}
 .logo-en{font-size:9.5px;letter-spacing:.44em;color:#C8B78E}
 .slogan{margin-top:12px;font-size:13px;line-height:2;color:#D9D2C4}

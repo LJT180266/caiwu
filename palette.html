@@ -2,7 +2,7 @@
 <html lang="zh-Hans"><head><meta charset="utf-8"><title>彩晤 色板与组件</title>
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:980px;background:#F4F1EA;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+body{width:1200px;height:1210px;background:#F4F1EA;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   color:#15171B;padding:44px 48px;overflow:hidden}
 h1{font-size:30px;font-weight:750;letter-spacing:.02em}
 .sub{margin-top:8px;font-size:13px;color:#7C766A}
@@ -41,6 +41,14 @@ h2{margin-top:34px;font-size:12px;letter-spacing:.22em;color:#8A8478}
   repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 4px,transparent 4px 12px)}
 .mode{margin-top:14px;font-size:12.5px;line-height:2;color:#4A463D}
 .mode b{color:#15171B}
+.ig{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:14px}
+.ig div{border-radius:14px;background:#FFFDF8;border:1px solid #E3DDD0;padding:10px 6px 8px;text-align:center}
+.ig svg{width:24px;height:24px;color:#2A2E36}
+.ig span{display:block;margin-top:6px;font-size:10px;color:#8A8478;letter-spacing:.02em}
+.owls{display:flex;gap:26px;margin-top:12px;align-items:flex-end}
+.owls figure{text-align:center}
+.owls .on-dark{width:150px;height:150px;border-radius:22px;background:#16181D;display:grid;place-items:center}
+.owls figcaption{margin-top:8px;font-size:11px;color:#7C766A}
 </style></head>
 <body>
 <h1>彩晤 · 色板与组件</h1>
@@ -102,4 +110,55 @@ h2{margin-top:34px;font-size:12px;letter-spacing:.22em;color:#8A8478}
     </div>
   </div>
 </div>
+
+<h2>07 图标系统 · 24×24 网格 / 1.6 描边 / 圆头圆角</h2>
+<div class="ig" id="ig"></div>
+
+<h2>08 IP「晤」三表情 —— 闪屏 / 空状态 / 引导各用一只</h2>
+<div class="owls" id="owls"></div>
+
+<script>
+/* 图标路径与 proto.js 里的 I 表保持一致；这里只做展示，改图标请改 proto.js */
+const SA = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const P = {
+  home: '<path d="M3.6 10.6 12 3.8l8.4 6.8V20a.8.8 0 0 1-.8.8h-5.1v-6.3H9.5v6.3H4.4a.8.8 0 0 1-.8-.8z"/>',
+  lens: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/>',
+  journal: '<rect x="3.8" y="4.2" width="16.4" height="15.6" rx="3"/><path d="M8 9.2h8M8 13.2h5.2"/>',
+  msg: '<path d="M3.8 6.4a1.6 1.6 0 0 1 1.6-1.6h13.2a1.6 1.6 0 0 1 1.6 1.6v8.4a1.6 1.6 0 0 1-1.6 1.6H9.4L4.9 20z"/>',
+  me: '<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c1.5-4.1 4.1-5.8 7.2-5.8s5.7 1.7 7.2 5.8"/>',
+  chart: '<rect x="3.8" y="4.6" width="16.4" height="4.2" rx="1.9"/><rect x="3.8" y="11" width="10.4" height="4.2" rx="1.9"/><rect x="3.8" y="17.4" width="13.4" height="3.2" rx="1.6"/>',
+  book: '<path d="M4 6.4h16M4 12h16M4 17.6h10"/><path d="M9 3.8v16.4" stroke-opacity=".45"/>',
+  star: '<path d="M12 3.4l2.5 5.3 5.9.8-4.3 4.1 1.1 5.8-5.2-2.9-5.2 2.9 1.1-5.8L3.6 9.5l5.9-.8z"/>',
+  voice: '<path d="M4.6 9.4h3.2L13 5v14l-5.2-4.4H4.6z"/><path d="M16.4 9.2a4 4 0 0 1 0 5.6"/>',
+  copy: '<rect x="8.4" y="3.8" width="11.8" height="11.8" rx="2.6"/><path d="M15.6 15.6v3.2a1.4 1.4 0 0 1-1.4 1.4H5.2a1.4 1.4 0 0 1-1.4-1.4V9.8a1.4 1.4 0 0 1 1.4-1.4h3"/>',
+  share: '<path d="M12 3.6v10.2"/><path d="M8 7.2 12 3.4l4 3.8"/><path d="M5 12.6v6a1.4 1.4 0 0 0 1.4 1.4h11.2a1.4 1.4 0 0 0 1.4-1.4v-6"/>',
+  contrast: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/>',
+  zoom: '<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4M8.4 11h5.2M11 8.4v5.2"/>',
+  palette: '<path d="M12 3.6a8.4 8.4 0 0 0 0 16.8c1.4 0 2-.9 2-1.8 0-1.1-.8-1.6-.8-2.4 0-.8.6-1.4 1.6-1.4h1.4a3.8 3.8 0 0 0 3.8-3.8c0-3.9-3.6-7.4-8-7.4z"/><circle cx="8.4" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="12.4" cy="7.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.6" cy="13.2" r="1.15" fill="currentColor" stroke="none"/>',
+  lock: '<rect x="4.8" y="10.4" width="14.4" height="9.4" rx="2.6"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/>'
+};
+const NAME = { home: '首页', lens: '识色', journal: '手账', msg: '消息', me: '我的', chart: '图表', book: '清单', star: '勋章', voice: '语音', copy: '复制', share: '分享', contrast: '对比度', zoom: '放大', palette: '色板', lock: '隐私' };
+document.getElementById('ig').innerHTML = Object.keys(P).map(k =>
+  `<div><svg viewBox="0 0 24 24" ${SA}>${P[k]}</svg><span>${NAME[k]}</span></div>`).join('');
+
+const head = (tone) => `
+  <path d="M42 30l-9-13 17 6" fill="${tone}"/><path d="M78 30l9-13-17 6" fill="${tone}"/>
+  <path d="M60 22c20 0 34 15 34 34 0 22-15 34-34 34S26 78 26 56c0-19 14-34 34-34z" fill="${tone}"/>`;
+const OW = {
+  focus: `<svg width="96" height="96" viewBox="0 0 120 120">${head('#2A2E36')}
+    <circle cx="60" cy="58" r="21" fill="#C08A22"/><circle cx="60" cy="58" r="9" fill="#14161A"/>
+    <circle cx="64.5" cy="53" r="3.2" fill="#FFFDF7" opacity=".92"/></svg>`,
+  wow: `<svg width="96" height="96" viewBox="0 0 120 120">${head('#2A2E36')}
+    <circle cx="60" cy="57" r="25" fill="#E69F00"/><circle cx="60" cy="57" r="12.5" fill="#14161A"/>
+    <circle cx="66" cy="50" r="4.2" fill="#FFFDF7"/><circle cx="54" cy="63" r="2.2" fill="#FFFDF7" opacity=".6"/>
+    <path d="M22 26l2.6 6.4L31 35l-6.4 2.6L22 44l-2.6-6.4L13 35l6.4-2.6z" fill="#E69F00"/></svg>`,
+  wink: `<svg width="96" height="96" viewBox="0 0 120 120">${head('#2A2E36')}
+    <path d="M40 56c4-6 12-6 16 0" stroke="#F6E3B8" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <circle cx="64" cy="58" r="21" fill="#C08A22"/><circle cx="64" cy="58" r="9" fill="#14161A"/>
+    <circle cx="68.5" cy="53" r="3.2" fill="#FFFDF7" opacity=".92"/>
+    <path d="M52 84c5 4 11 4 16 0" stroke="#F6E3B8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/></svg>`
+};
+document.getElementById('owls').innerHTML = [['wow', '闪屏 · 惊喜'], ['focus', '日常 · 专注'], ['wink', '空状态 · 眨眼']]
+  .map(([k, t]) => `<figure><div class="on-dark">${OW[k]}</div><figcaption>${t}</figcaption></figure>`).join('');
+</script>
 </body></html>
