@@ -11,6 +11,8 @@
     quizAns: [],
     picked: null,
     checked: false,
+    loading: false,       // 取色「识别中」状态（900ms）
+    scanErr: false,       // 识别失败状态
     journal: [
       { n: '砖红 · 偏暖', c: '#C4553A', d: '外套那块，10月12日' },
       { n: '苔绿 · 偏灰', c: '#5C6B4A', d: '朋友的围巾，10月9日' },
@@ -24,6 +26,7 @@
       { av: '#6B4A6E', t: '活动 · 世界色彩日', d: '10月20日', x: '本周限时主题上线——「我眼中的世界」。', unread: 0 }
     ]
   };
+  const JOURNAL0 = S.journal.slice();
   const SERIES = ['#E69F00', '#56B4E9', '#009E73', '#0072B2', '#D55E00', '#CC79A7'];
   const CVD = { deutan: 'url(#f-deutan)', protan: 'url(#f-protan)', tritan: 'url(#f-tritan)', achroma: 'url(#f-achroma)' };
   const MODE_NAME = { assist: '辅助视角', empathy: '共感视角' };
@@ -201,6 +204,39 @@
       ${nav('home')}</section>`,
 
     scan: () => {
+      if (S.scanErr) return `<section class="screen">
+        ${status}
+        ${top('镜头识色 · 没认出来', '<button class="pill" data-go="home">收起</button>')}
+        <div class="body">
+          <div class="card" style="border:1px solid #D9B8A8;background:#FBF1EC">
+            <h3 style="color:#8A3B22">这块没能识别</h3>
+            <p>可能太暗、太糊，或者有反光。<br>换个角度重拍，或手动选一个接近的色名。</p>
+          </div>
+          <div class="card">
+            <h3>试试这样做</h3>
+            <p>让取色圈落在纯色区域 · 避开阴影与高光 · 离近一点再拍</p>
+          </div>
+          <button class="btn" style="flex:none" data-pick="1">重新拍一张</button>
+          <button class="btn ghost" style="flex:none;margin-top:10px" data-toast="手动选色名 · 演示版未开放">手动选色名</button>
+          <p class="tiny center-t" style="margin-top:8px">错误码 · 取色区对比度不足</p>
+        </div>
+        ${nav('scan')}</section>`;
+      if (S.loading) return `<section class="screen">
+        ${status}
+        ${top('镜头识色 · 正在识别', '<button class="pill" data-go="home">取消</button>')}
+        <div class="body">
+          <div class="cam">
+            <span class="tip">正在读这块颜色…</span>
+            <div class="ring"></div>
+            <div class="cross"></div>
+          </div>
+          <div class="card"><h3>正在分辨色相与明度</h3><p>通常 1 秒内出结果 · 这张图不会上传</p></div>
+          <div class="card"><h3>准备：生活化色名</h3><p>赭金 · 明亮 · 介于橙与黄之间</p></div>
+          <div class="card"><h3>准备：搭配与建议</h3><p>窗边暖光下会再偏黄一档</p></div>
+          <p class="tiny">已识别 0% · 请保持手机平稳</p>
+          <p class="tiny center-t"><button class="pill" data-fail="1">模拟识别失败</button></p>
+        </div>
+        ${nav('scan')}</section>`;
       const c = S.picked || { n: '赭金 · 明亮', c1: '#B9832B', c2: '#E69F00', c3: '#8A5E12', d: '介于橙与黄之间，饱和度中等，比「正黄」更沉一点。窗边暖光下会再偏黄一档。' };
       return `<section class="screen">
         ${status}
@@ -251,7 +287,19 @@
         ${nav('assist')}</section>`;
     },
 
-    journal: () => `<section class="screen">
+    journal: () => {
+      if (!S.journal.length) return `<section class="screen">
+        ${status}
+        ${top('色彩手账', '<button class="pill" data-restorej="1">＋ 新取色</button>')}
+        <div class="body center">
+          <div style="width:132px;height:132px;margin:18px auto 0">${mascot(132, '#1B1E24', '#C08A22', 'wow')}</div>
+          <h1 class="h1" style="text-align:center;margin-top:14px">还没有第一张色卡</h1>
+          <p class="lead sm" style="text-align:center">拍到喜欢的颜色，点「存进手账」，<br>它就会留在这里。</p>
+          <button class="btn" style="margin-top:18px;flex:none" data-restorej="1">去拍第一张</button>
+          <p class="tiny center-t" style="margin-top:10px">已存 0 张 · 目标 20 张</p>
+        </div>
+      </section>`;
+      return `<section class="screen">
       ${status}
       ${top('色彩手账', '<button class="pill" data-toast="已保存">保存</button>')}
       <div class="body">
@@ -261,8 +309,10 @@
             <i style="background:${j.c}" data-tex="${i % 2 ? 's' : 'd'}"></i>
             <b>${j.n}</b><span>${j.d}</span></button>`).join('')}
         </div>
+        <p class="tiny center-t" style="margin-top:14px"><button class="pill" data-clearj="1">清空手账（演示空状态）</button></p>
       </div>
-      ${nav('journal')}</section>`,
+      ${nav('journal')}</section>`;
+    },
 
     msg: () => `<section class="screen">
       ${status}
@@ -418,30 +468,38 @@
     'sub': (el) => { S.sub = el.dataset.sub; render(); },
     'ans': () => { S.quizStep++; render(); },
     'pick': () => {
+      if (S.loading) return;
       const pool = [
         { n: '砖红 · 偏暖', c1: '#C4553A', c2: '#E0805E', c3: '#8E2F1B', d: '介于红与橙之间，饱和度中等，比「正红」更沉一点。' },
         { n: '苔绿 · 偏灰', c1: '#5C6B4A', c2: '#8AA070', c3: '#3B4530', d: '带灰调的绿，接近雨后石阶上的苔痕。' },
         { n: '赭金 · 明亮', c1: '#E69F00', c2: '#F5C64D', c3: '#8A5E12', d: '介于橙与黄之间，饱和度中等，比「正黄」更沉一点。' }
       ];
-      S.picked = pool[Math.floor(Math.random() * pool.length)];
-      render();
-      // 取色成功的三段反馈：闪白 → 相机框脉冲 → 三个色块依次弹一下
-      requestAnimationFrame(() => {
-        const host = document.querySelector('.phone');
-        if (host) {
-          let f = host.querySelector('.flash');
-          if (!f) { f = document.createElement('div'); f.className = 'flash'; host.appendChild(f); }
-          f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
-          setTimeout(() => f.classList.remove('on'), 720);
-        }
-        const cam = document.querySelector('.cam');
-        if (cam) { cam.classList.remove('pulse'); void cam.offsetWidth; cam.classList.add('pulse'); setTimeout(() => cam.classList.remove('pulse'), 700); }
-        document.querySelectorAll('.swatches i').forEach((n, i) => {
-          setTimeout(() => { n.classList.add('pop'); setTimeout(() => n.classList.remove('pop'), 560); }, 90 + i * 80);
+      S.scanErr = false; S.loading = true; render();
+      setTimeout(() => {
+        S.loading = false;
+        S.picked = pool[Math.floor(Math.random() * pool.length)];
+        render();
+        // 取色成功的三段反馈：闪白 → 相机框脉冲 → 三个色块依次弹一下
+        requestAnimationFrame(() => {
+          const host = document.querySelector('.phone');
+          if (host) {
+            let f = host.querySelector('.flash');
+            if (!f) { f = document.createElement('div'); f.className = 'flash'; host.appendChild(f); }
+            f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+            setTimeout(() => f.classList.remove('on'), 720);
+          }
+          const cam = document.querySelector('.cam');
+          if (cam) { cam.classList.remove('pulse'); void cam.offsetWidth; cam.classList.add('pulse'); setTimeout(() => cam.classList.remove('pulse'), 700); }
+          document.querySelectorAll('.swatches i').forEach((n, i) => {
+            setTimeout(() => { n.classList.add('pop'); setTimeout(() => n.classList.remove('pop'), 560); }, 90 + i * 80);
+          });
         });
-      });
-      toast('已取色 · ' + S.picked.n.replace(' · ', '·'));
+        toast('已取色 · ' + S.picked.n.replace(' · ', '·'));
+      }, 900);
     },
+    'fail': () => { S.loading = false; S.scanErr = true; render(); },
+    'clearj': () => { S.journal = []; render(); },
+    'restorej': () => { if (!S.journal.length) S.journal = JOURNAL0.slice(); go('scan'); },
     'toast': (el) => toast(el.dataset.toast),
     'sw': (el) => { el.toggleAttribute('data-on'); el.dataset.on = el.hasAttribute('data-on') ? '1' : '0'; },
     'checkin': () => { if (S.checked) return; S.checked = true; S.badges['第一眼'] = 1; render(); toast('签到成功 · 第 5 格点亮'); },
@@ -452,7 +510,7 @@
     'auto': () => {}
   };
   document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-go],[data-next],[data-mode],[data-sub],[data-ans],[data-pick],[data-toast],[data-sw],[data-checkin],[data-readall],[data-msg],[data-jcard],[data-badge]');
+    const el = e.target.closest('[data-go],[data-next],[data-mode],[data-sub],[data-ans],[data-pick],[data-toast],[data-sw],[data-checkin],[data-readall],[data-msg],[data-jcard],[data-badge],[data-fail],[data-clearj],[data-restorej]');
     if (!el) return;
     e.preventDefault();
     for (const k of Object.keys(handlers)) {
@@ -468,6 +526,9 @@
   if (params.get('qs')) S.quizStep = Math.max(0, +params.get('qs') || 0);
   if (params.get('mode') === 'empathy' || params.get('mode') === 'assist') S.mode = params.get('mode');
   if (params.get('sub')) S.sub = params.get('sub');
+  if (params.get('st') === 'loading') S.loading = true;
+  if (params.get('st') === 'error') S.scanErr = true;
+  if (params.get('empty') === '1') S.journal = [];
   const init = params.get('s') || (location.hash || '').replace('#', '');
   if (V[init]) S.screen = init;
   const autoStart = !params.get('s') && (!location.hash || location.hash === '#splash');
